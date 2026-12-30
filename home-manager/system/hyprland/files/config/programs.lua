@@ -1,0 +1,6 @@
+bind_app_workspace("SUPER + W", "name:Web", "helium", "helium")
+bind_app_workspace("SUPER + T", "name:Terminal", "com.mitchellh.ghostty", "ghostty")
+bind_app_workspace("SUPER + D", "name:Vesktop", "vesktop", "vesktop")
+bind_app_workspace("SUPER + A", "name:Code", "dev.zed.Zed", "zeditor")
+bind_app_workspace("SUPER + M", "name:Music", "com.github.th-ch.youtube-music", "pear-desktop")
+bind_app_workspace("SUPER + Y", "name:YouTube", "com.futo.grayjay.desktop", "Grayjay")

@@ -1,0 +1,5 @@
+hl.on("hyprland.start", function()
+    hl.exec_cmd("systemctl --user enable --now hyprpolkitagent.service")
+    hl.exec_cmd("systemctl --user enable --now easyeffects-gas.service")
+    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Classic 16")
+end)

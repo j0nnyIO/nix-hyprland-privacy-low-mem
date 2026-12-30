@@ -1,0 +1,8 @@
+{ pkgs, ... }: {
+
+  imports = [
+    ./github
+    ./nixpkgs
+  ];
+
+}
