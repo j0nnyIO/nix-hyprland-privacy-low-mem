@@ -11,7 +11,7 @@
     genericName = "NixPkgs";
     comment = "Launch NixPkgs";
     exec = "${
-      inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     }/bin/${config.consts.browserExecutable} --app=https://search.nixos.org/packages --user-data-dir=${config.home.homeDirectory}/.cache/webapps/nixpkgs";
     icon = "${./icon.svg}";
     categories = [ "Network" ];

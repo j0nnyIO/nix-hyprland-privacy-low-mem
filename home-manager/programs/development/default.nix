@@ -2,9 +2,9 @@
   home.packages = with pkgs; [
     devenv
     gh
-    mitmproxy
-    rustscan
-    rustnet
+    # mitmproxy
+    # rustscan
+    # rustnet
   ];
 
   programs.direnv = {

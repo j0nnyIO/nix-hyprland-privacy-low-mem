@@ -7,7 +7,7 @@
 }:
 
 let
-  browserExec = "${inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default}";
+  browserExec = "${inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default}";
   editorExec = "${pkgs.zed-editor}";
 in
 {

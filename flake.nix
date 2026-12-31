@@ -13,14 +13,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprland.url = "github:hyprwm/Hyprland";
+    mangowm = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    mangobar = {
+      url = "github:mangowm/mangobar";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    helium = {
-      url = "github:AlvaroParker/helium-nix";
+    helium-browser = {
+      url = "github:0xc000022070/helium-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

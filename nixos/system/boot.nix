@@ -12,16 +12,12 @@
       limine = {
         enable = true;
         efiSupport = true;
-        style.interface.resolution = "1920x1080";
+        style.interface.resolution = "1920x1200";
       };
     };
 
     plymouth = {
       enable = true;
-      extraConfig = ''
-        [Daemon]
-        DeviceScale=2
-      '';
     };
 
     initrd.kernelModules = [ ];
@@ -30,8 +26,6 @@
     kernelParams = [
       "quiet"
       "rd.udev.log_level=3"
-      "video=DP-2:1920x1080@60"
-      "plymouth.use-simpledrm"
     ];
     loader.timeout = 10;
   };

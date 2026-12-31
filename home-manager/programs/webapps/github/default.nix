@@ -11,7 +11,7 @@
     genericName = "GitHub";
     comment = "Launch GitHub";
     exec = "${
-      inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.helium-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     }/bin/${config.consts.browserExecutable} --app=https://github.com --user-data-dir=${config.home.homeDirectory}/.cache/webapps/github";
     icon = "${./icon.svg}";
     categories = [ "Network" ];

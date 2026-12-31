@@ -12,11 +12,11 @@
     };
     hostname = lib.mkOption {
       type = lib.types.str;
-      default = "changeme-hostname";
+      default = "nixvm";
     };
     userDescription = lib.mkOption {
       type = lib.types.str;
-      default = "changeme-userdescription";
+      default = "nixvm-desc";
     };
     defaultShellPackage = lib.mkOption {
       type = lib.types.package;

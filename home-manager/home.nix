@@ -5,6 +5,8 @@
 }:
 {
   imports = [
+    inputs.mangowm.hmModules.mango
+    inputs.mangobar.homeManagerModules.mangobar
     inputs.sops-nix.homeManagerModules.sops
     ./programs
     ./system

@@ -1,7 +1,7 @@
 { config, pkgs, ... }: {
   fonts = {
     packages = with pkgs; [
-      nerd-fonts.monaspace
+      nerd-fonts.monaspice
       adwaita-fonts
       noto-fonts-color-emoji
     ];

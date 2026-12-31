@@ -18,100 +18,95 @@
     };
   };
 
-  wayland.windowManager.hyprland = {
+  wayland.windowManager.mango = {
     enable = true;
-    systemd.enable = false;
-    configType = "lua";
-    xdph.settings.screencopy = {
-      max_fps = 60;
-      allow_token_by_default = true;
-    };
     settings = {
-      config = {
-        general = {
-          gaps_in = 5;
-          gaps_out = 10;
-        };
-        decoration = {
-          active_opacity = 1;
-          inactive_opacity = 0.8;
-          rounding = 20;
-          rounding_power = 2;
-          shadow = {
-            enabled = true;
-            range = 4;
-            render_power = 3;
-            color = lib.mkForce "0xee1a1a1a";
-          };
-          blur = {
-            enabled = true;
-            xray = true;
-            size = 3;
-            passes = 2;
-            vibrancy = 0.1696;
-          };
+      # Monitor
+      monitor_rule = "name:^Virtual-1$,width:1920,height:1200,refresh:120,x:0,y:0,primary:1";
+      # Keybinds
+      bind = [
+        "SUPER,Q,killclient"
+        "Alt,space,spawn,rofi -show drun"
+        "Alt,A,spawn,zeditor"
+        "Alt,W,spawn,helium"
+        "Alt,E,spawn,nemo"
+        "Alt,T,spawn,kitty -e"
+        "SUPER+shift_l,3,spawn_shell,grim $HOME/Pictures/Screenshots/$(date +%Y%m%d%H%M%S).png"
+        "SUPER+shift_l,4,spawn_shell,g=$(slurp -d) && [ -n \"$g\" ] && grim -g \"$g\" $HOME/Pictures/Screenshots/$(date +%Y%m%d%H%M%S).png"
+      ];
+      # Window effects
+      blur = 1;
+      blur_optimized = 1;
+      blur_params = {
+        radius = 5;
+        num_passes = 2;
+      };
+      border_radius = 6;
+      focused_opacity = 1.0;
+      # Animations - use underscores for multi-part keys
+      animations = 1;
+      animation_type_open = "slide";
+      animation_type_close = "slide";
+      animation_duration_open = 400;
+      animation_duration_close = 800;
+      # Or use nested attrs (will be flattened with underscores)
+      animation_curve = {
+        open = "0.46,1.0,0.29,1";
+        close = "0.08,0.92,0,1";
+      };
+      # Use lists for duplicate keys like bind and tag_rule
+      tag_rule = [
+        "id:1,layout_name:tile"
+        "id:2,layout_name:scroller"
+      ];
+      # Keymodes (submaps) for modal keybindings
+      key_mode = {
+        resize = {
+          bind = [
+            "NONE,Escape,setkeymode,default"
+          ];
         };
       };
     };
-    extraLuaFiles = {
-      autostart = {
-        content = ./files/config/autostart.lua;
-        autoLoad = true;
-      };
-      input = {
-        content = ./files/config/input.lua;
-        autoLoad = true;
-      };
-      keybinds = {
-        content = ./files/config/keybinds.lua;
-        autoLoad = true;
-      };
-      monitors = {
-        content = ./files/config/monitors.lua;
-        autoLoad = true;
-      };
-      windowrules = {
-        content = ./files/config/windowrules.lua;
-        autoLoad = true;
-      };
-      helpers = {
-        content = ./files/config/helpers.lua;
-        autoLoad = true;
-      };
-      programs = {
-        content = ./files/config/programs.lua;
-        autoLoad = true;
-      };
-      shortcuts = {
-        content = ./files/config/shortcuts.lua;
-        autoLoad = true;
-      };
-      workspaces = {
-        content = ./files/config/workspaces.lua;
-        autoLoad = true;
-      };
-      sidebar = {
-        content = ./files/config/sidebar.lua;
-        autoLoad = true;
-      };
+    autostart_sh = ''
+      mangobar &
+
+    '';
+  };
+
+  services.mangobar = {
+    enable = true;
+    systemdTarget = "mango.target";
+    settings = {
+      modules-left = [
+        "workspaces"
+        "layout"
+        "window"
+      ];
+      modules-right = [
+        "cpu"
+        "memory"
+        "clock#time"
+      ];
     };
   };
 
-  services.hyprpolkitagent.enable = true;
-
   home.packages = with pkgs; [
-    hyprshot
+    #hyprshot
     nwg-look
     qt6Packages.qt6ct
-    hyprpolkitagent
-    wl-clipboard
-    hyprpicker
+    # hyprpicker
     xfce4-appfinder
     mpv
     mpvpaper
     fzf
-    gpu-screen-recorder
+    grim
     slurp
+    wayfreeze
+    wl-clipboard
+    satty
+    # gpu-screen-recorder
+    # slurp
   ];
 
   home.pointerCursor = {
@@ -129,28 +124,13 @@
     };
   };
 
-  systemd.user.services.easyeffects-gas = {
-    Unit = {
-      Description = "EasyEffects GAs";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-      ConditionEnvironment = "WAYLAND_DISPLAY";
-    };
-    Service = {
-      ExecStart = "${pkgs.easyeffects}/bin/easyeffects --gapplication-service";
-      Restart = "always";
-      RestartSec = "15s";
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
-
-  programs.ghostty = {
+  programs.kitty = {
     enable = true;
-    enableZshIntegration = true;
     settings = {
-      font-family = builtins.head config.consts.fontMonospaceCandidates;
-      font-size = 13;
-      confirm-close-surface = false;
+      # font-family = builtins.head config.consts.fontMonospaceCandidates;
+      font_size = 16;
+      confirm_os_window_close = 0;
+      window_padding_width = 12;
     };
   };
 }
