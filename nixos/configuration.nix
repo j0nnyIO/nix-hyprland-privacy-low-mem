@@ -54,6 +54,7 @@
     nixfmt
     sops
     age
+    zenity
     inputs.ytm-rs.packages.${stdenv.hostPlatform.system}.default
   ];
 

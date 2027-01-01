@@ -49,10 +49,10 @@
   };
 
   environment.sessionVariables = {
-    TERMINAL = "kitty";
+    TERMINAL = "alacritty";
     NIXOS_OZONE_WL = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
-    LIBGL_ALWAYS_SOFTWARE = "1"; # For VMs without GPU Acceleration available
+    # LIBGL_ALWAYS_SOFTWARE = "1"; # For VMs without GPU Acceleration available
   };
 
   programs.mango = {
@@ -87,5 +87,5 @@
   };
   # services.tuned.enable = true;
   services.upower.enable = true;
-  services.spice-vdagentd.enable = true;
+  # services.spice-vdagentd.enable = ;
 }

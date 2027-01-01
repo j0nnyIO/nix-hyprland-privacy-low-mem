@@ -12,7 +12,7 @@
       limine = {
         enable = true;
         efiSupport = true;
-        style.interface.resolution = "1920x1200";
+        style.interface.resolution = "1920x1080";
       };
     };
 
