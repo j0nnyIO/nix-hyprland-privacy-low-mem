@@ -352,7 +352,8 @@
         "mangowm": "mangowm",
         "nixpkgs": "nixpkgs",
         "sops-nix": "sops-nix",
-        "stylix": "stylix"
+        "stylix": "stylix",
+        "ytm-rs": "ytm-rs"
       }
     },
     "scenefx": {
@@ -522,6 +523,26 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "ytm-rs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798731009,
+        "narHash": "sha256-+bqV9Zlluqz9yFbJDJvEQ1vxVqFE72J49/8FebQz2yE=",
+        "owner": "grapedjuice",
+        "repo": "aeri",
+        "rev": "b72329472db22ceee42e80275619ad480b8e1778",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grapedjuice",
+        "repo": "aeri",
         "type": "github"
       }
     }

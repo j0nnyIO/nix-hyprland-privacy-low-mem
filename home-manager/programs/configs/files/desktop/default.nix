@@ -21,16 +21,6 @@ in
     ];
   };
 
-  xdg.desktopEntries.nvim = {
-    name = "Nvchad";
-    genericName = "Text Editor";
-    exec = "${pkgs.neovim}/bin/nvim";
-    categories = [
-      "Office"
-      "Development"
-    ];
-  };
-
   xdg.desktopEntries.nemo = {
     name = "Nemo";
     genericName = "File Manager";

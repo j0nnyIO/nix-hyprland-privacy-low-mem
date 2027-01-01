@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    inputs.mangowm.nixosModules.mango
     inputs.sops-nix.nixosModules.sops
     inputs.home-manager.nixosModules.home-manager
     inputs.stylix.nixosModules.stylix
@@ -37,8 +38,7 @@
     age.keyFile = "/home/${config.consts.username}/.config/sops/age/keys.txt";
     defaultSopsFile = ../secrets.yaml;
     secrets = { };
-    templates."networkmanager-vpn.env".content = ''
-    '';
+    templates."networkmanager-vpn.env".content = "";
   };
 
   environment.systemPackages = with pkgs; [
@@ -54,6 +54,7 @@
     nixfmt
     sops
     age
+    inputs.ytm-rs.packages.${stdenv.hostPlatform.system}.default
   ];
 
   programs.zsh = {

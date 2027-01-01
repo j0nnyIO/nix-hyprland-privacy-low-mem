@@ -18,7 +18,6 @@
     # mullvad-browser
     # MISC
     # grayjay
-    pear-desktop
     vlc
     # == UTILS
     clipse
@@ -31,6 +30,8 @@
     # disktree
     gcr_4
     seahorse
+    xdg-terminal-exec
+    file-roller
   ];
 
   programs.git = {

@@ -30,6 +30,10 @@
       type = lib.types.str;
       default = "-w";
     };
+    defaultEditorDesktopEntry = lib.mkOption {
+      type = lib.types.str;
+      default = "dev.zed.Zed.desktop";
+    };
     browserExecutable = lib.mkOption {
       type = lib.types.str;
       default = "helium";

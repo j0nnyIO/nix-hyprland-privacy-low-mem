@@ -1,13 +1,24 @@
 {
   pkgs,
-  lib,
-  inputs,
   ...
 }:
 {
 
   security.polkit.enable = true;
-  security.soteria.enable = true;
+
+  systemd.user.services.polkit-gnome-authentication-agent-1 = {
+    description = "polkit-gnome-authentication-agent-1";
+    wantedBy = [ "graphical-session.target" ];
+    wants = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
+    };
+  };
 
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.login.enableGnomeKeyring = true;
@@ -28,9 +39,26 @@
         "org.freedesktop.impl.portal.Inhibit" = [ ];
       };
     };
+    wlr = {
+      enable = true;
+      settings.screencast = {
+        chooser_type = "simple";
+        chooser_cmd = "${pkgs.slurp}/bin/slurp -f 'Monitor: %o' -or";
+      };
+    };
   };
 
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+  environment.sessionVariables = {
+    TERMINAL = "kitty";
+    NIXOS_OZONE_WL = "1";
+    ELECTRON_OZONE_PLATFORM_HINT = "auto";
+    LIBGL_ALWAYS_SOFTWARE = "1"; # For VMs without GPU Acceleration available
+  };
+
+  programs.mango = {
+    enable = true;
+    addLoginEntry = false;
+  };
 
   programs.uwsm = {
     enable = true;

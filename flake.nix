@@ -33,6 +33,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ytm-rs = {
+      url = "github:grapedjuice/aeri";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
